@@ -1,6 +1,6 @@
 
-from models import User, Expense
-from extensions import db
+from app.models import User, Expense
+from app.extensions import db
 from werkzeug.security import generate_password_hash
 
 

@@ -8,15 +8,19 @@ os.environ["DATABASE_URL"] = "sqlite://"
 
 import pytest
 
-from app import app as flask_app
-from extensions import db
+from app import create_app
+from app.extensions import db
 
 
 @pytest.fixture()
 def app():
+
+    flask_app = create_app()
+
     flask_app.config.update(
         TESTING=True,
-        SECRET_KEY="pytest-only-secret-key"
+        SECRET_KEY="pytest-only-secret-key",
+        SQLALCHEMY_DATABASE_URI="sqlite://"
     )
 
     with flask_app.app_context():

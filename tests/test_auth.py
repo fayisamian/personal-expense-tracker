@@ -1,6 +1,6 @@
 
-from models import User
-from extensions import db
+from app.models import User
+from app.extensions import db
 
 
 def test_user_registration(client, app):

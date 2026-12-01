@@ -1,7 +1,7 @@
 
 from datetime import datetime ,timezone
 from flask_login import UserMixin
-from extensions import db
+from .extensions import db
 
 
 class User(UserMixin, db.Model):
